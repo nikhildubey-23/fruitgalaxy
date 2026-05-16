@@ -1,0 +1,223 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero-section">
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+        <div class="row align-items-center min-vh-100">
+            <div class="col-lg-7">
+                <p class="hero-subtitle">Welcome to</p>
+                <h1 class="hero-title">Fruits <span class="text-gold">Galaxy</span></h1>
+                <p class="hero-desc">Discover the finest selection of premium fruits and handcrafted bakery delights. Every bite tells a story of quality and passion.</p>
+                <div class="hero-buttons">
+                    <a href="{{ url_for('products') }}" class="btn btn-gold btn-lg">Explore Products <i class="bi bi-arrow-right"></i></a>
+                    <a href="{{ url_for('products', category='fruit') }}" class="btn btn-outline-gold btn-lg ms-3">Fruits</a>
+                    <a href="{{ url_for('products', category='bakery') }}" class="btn btn-outline-gold btn-lg ms-3">Bakery</a>
+                </div>
+            </div>
+            <div class="col-lg-5 d-none d-lg-block">
+                <div class="hero-graphic">
+                    <div class="floating-icons">
+                        <span class="float-icon icon-1">🍎</span>
+                        <span class="float-icon icon-2">🥐</span>
+                        <span class="float-icon icon-3">🍇</span>
+                        <span class="float-icon icon-4">🧁</span>
+                        <span class="float-icon icon-5">🥭</span>
+                        <span class="float-icon icon-6">🎂</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="features-section bg-shop-2">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-3 col-6">
+                <div class="feature-card">
+                    <i class="bi bi-truck"></i>
+                    <h6>Free Delivery</h6>
+                    <p>On orders above ₹500</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="feature-card">
+                    <i class="bi bi-emoji-heart-eyes"></i>
+                    <h6>Premium Quality</h6>
+                    <p>Handpicked & fresh</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="feature-card">
+                    <i class="bi bi-arrow-return-left"></i>
+                    <h6>Easy Returns</h6>
+                    <p>7-day return policy</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="feature-card">
+                    <i class="bi bi-clock"></i>
+                    <h6>Same Day</h6>
+                    <p>Delivery available</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="products-section bg-shop-3">
+    <div class="container">
+        <div class="section-header text-center">
+            <h2>Fresh <span class="text-gold">Fruits</span></h2>
+            <div class="section-divider"></div>
+            <p>Nature's finest offerings, picked at peak ripeness</p>
+        </div>
+        <div class="row g-4">
+            {% for fruit in fruits %}
+            <div class="col-lg-3 col-md-6">
+                <div class="product-card">
+                    <div class="product-img">
+                        <span class="product-emoji">{{ fruit.image }}</span>
+                    </div>
+                    <div class="product-info">
+                        <h5>{{ fruit.name }}</h5>
+                        <p class="product-desc">{{ fruit.description[:40] }}{% if fruit.description|length > 40 %}...{% endif %}</p>
+                        <div class="product-footer">
+                            <span class="product-price">₹{{ fruit.price }}/kg</span>
+                            <button class="btn btn-sm btn-gold" onclick="addToCart({{ fruit.id }}, '{{ fruit.name }}', {{ fruit.price }}, '{{ fruit.image }}')">Add <i class="bi bi-plus-lg"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="text-center mt-4">
+            <a href="{{ url_for('products', category='fruit') }}" class="btn btn-outline-gold">View All Fruits <i class="bi bi-arrow-right"></i></a>
+        </div>
+    </div>
+</section>
+
+<section class="bakery-section bg-shop-4">
+    <div class="container">
+        <div class="section-header text-center">
+            <h2>Artisan <span class="text-gold">Bakery</span></h2>
+            <div class="section-divider"></div>
+            <p>Handcrafted with love, baked to perfection</p>
+        </div>
+        <div class="row g-4">
+            {% for item in bakeries %}
+            <div class="col-lg-3 col-md-6">
+                <div class="product-card">
+                    <div class="product-img">
+                        <span class="product-emoji">{{ item.image }}</span>
+                    </div>
+                    <div class="product-info">
+                        <h5>{{ item.name }}</h5>
+                        <p class="product-desc">{{ item.description[:40] }}{% if item.description|length > 40 %}...{% endif %}</p>
+                        <div class="product-footer">
+                            <span class="product-price">₹{{ item.price }}</span>
+                            <button class="btn btn-sm btn-gold" onclick="addToCart({{ item.id }}, '{{ item.name }}', {{ item.price }}, '{{ item.image }}')">Add <i class="bi bi-plus-lg"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="text-center mt-4">
+            <a href="{{ url_for('products', category='bakery') }}" class="btn btn-outline-gold">View All Bakery <i class="bi bi-arrow-right"></i></a>
+        </div>
+    </div>
+</section>
+
+<section class="testimonial-section bg-shop-5">
+    <div class="container">
+        <div class="section-header text-center">
+            <h2>What Our <span class="text-gold">Customers</span> Say</h2>
+            <div class="section-divider"></div>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"The freshest fruits I've ever ordered! The bakery items are absolutely divine."</p>
+                    <h6>- Priya Sharma</h6>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"Fruits Galaxy has become my go-to for all my fruit and bakery needs. Exceptional quality!"</p>
+                    <h6>- Rahul Verma</h6>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"Love the presentation and the taste. Their chocolate cake is to die for!"</p>
+                    <h6>- Anjali Patel</h6>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="interior-section">
+    <div class="container">
+        <div class="section-header text-center">
+            <h2>Our <span class="text-gold">Interior</span></h2>
+            <div class="section-divider"></div>
+            <p>Step inside Fruits Galaxy — where freshness meets elegance</p>
+        </div>
+        <div class="row g-3">
+            <div class="col-lg-4 col-md-6">
+                <div class="interior-card">
+                    <img src="{{ url_for('static', filename='img/img6.jpeg') }}" alt="Interior" loading="lazy">
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="interior-card">
+                    <img src="{{ url_for('static', filename='img/img7.jpeg') }}" alt="Interior" loading="lazy">
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="interior-card">
+                    <img src="{{ url_for('static', filename='img/img8.jpeg') }}" alt="Interior" loading="lazy">
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="interior-card">
+                    <img src="{{ url_for('static', filename='img/img9.jpeg') }}" alt="Interior" loading="lazy">
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="interior-card">
+                    <img src="{{ url_for('static', filename='img/img10.jpeg') }}" alt="Interior" loading="lazy">
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="interior-card">
+                    <img src="{{ url_for('static', filename='img/img11.jpeg') }}" alt="Interior" loading="lazy">
+                </div>
+            </div>
+            <div class="col-lg-6 mx-auto">
+                <div class="interior-card interior-card--wide">
+                    <img src="{{ url_for('static', filename='img/img12.jpeg') }}" alt="Interior" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="newsletter-section bg-shop-6">
+    <div class="container">
+        <div class="newsletter-box">
+            <h3>Stay <span class="text-gold">Connected</span></h3>
+            <p>Subscribe for exclusive offers, new arrivals, and fresh updates</p>
+            <div class="input-group newsletter-input">
+                <input type="email" class="form-control" placeholder="Your email address">
+                <button class="btn btn-gold" type="button">Subscribe</button>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

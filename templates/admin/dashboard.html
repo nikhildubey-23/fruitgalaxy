@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Fruits Galaxy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --gold: #C49B3E;
+            --gold-light: #F5E6C8;
+            --light: #fefcf9;
+            --light-2: #faf6f0;
+            --light-card: #ffffff;
+            --light-sidebar: #f8f4ee;
+            --text-dark: #1a1a2e;
+            --text-muted: #8a8a9a;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Dancing Script', cursive !important; }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--light);
+            color: var(--text-dark);
+            display: flex;
+        }
+        .sidebar {
+            width: 260px;
+            min-height: 100vh;
+            background: var(--light-sidebar);
+            border-right: 1px solid rgba(196, 155, 62, 0.12);
+            padding: 25px;
+            position: fixed;
+        }
+        .sidebar-brand {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+            color: var(--gold);
+            display: block;
+            text-decoration: none;
+            margin-bottom: 40px;
+        }
+        .sidebar-brand i { margin-right: 10px; }
+        .sidebar-brand:hover { color: var(--gold); }
+        .nav-link-side {
+            color: var(--text-muted);
+            padding: 12px 15px;
+            border-radius: 12px;
+            margin-bottom: 5px;
+            display: block;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        .nav-link-side:hover, .nav-link-side.active {
+            color: var(--gold);
+            background: rgba(196, 155, 62, 0.08);
+        }
+        .nav-link-side i { margin-right: 12px; width: 20px; }
+        .main-content {
+            margin-left: 260px;
+            padding: 30px;
+            width: calc(100% - 260px);
+        }
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        .dashboard-header h1 {
+            font-size: 2rem;
+        }
+        .dashboard-header h1 small {
+            display: block;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+        .stat-card {
+            background: var(--light-card);
+            border: 1px solid rgba(196, 155, 62, 0.12);
+            border-radius: 16px;
+            padding: 25px;
+            transition: all 0.3s;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+        }
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(196, 155, 62, 0.1);
+            border-color: rgba(196, 155, 62, 0.25);
+        }
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+        }
+        .stat-icon.gold { background: rgba(196, 155, 62, 0.1); color: var(--gold); }
+        .stat-icon.green { background: rgba(40, 200, 100, 0.1); color: #2db85c; }
+        .stat-icon.blue { background: rgba(50, 150, 255, 0.1); color: #4296ff; }
+        .stat-icon.red { background: rgba(255, 80, 80, 0.1); color: #e85050; }
+        .stat-card h3 { font-size: 1.8rem; font-weight: 700; margin-bottom: 5px; }
+        .stat-card p { color: var(--text-muted); margin: 0; font-size: 0.85rem; }
+        .stat-card .stat-change { font-size: 0.8rem; margin-top: 8px; }
+        .stat-card .stat-change.positive { color: #2db85c; }
+        .stat-card .stat-change.negative { color: #e85050; }
+        .section-title {
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+        .table-custom { color: var(--text-dark); }
+        .table-custom th {
+            border-color: rgba(196, 155, 62, 0.12);
+            color: var(--gold);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+        }
+        .table-custom td {
+            border-color: rgba(196, 155, 62, 0.06);
+            vertical-align: middle;
+        }
+        .table-custom tbody tr:hover { background: rgba(196, 155, 62, 0.04); }
+        .badge-status {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .badge-pending { background: rgba(255, 170, 0, 0.1); color: #cc8800; }
+        .badge-confirmed { background: rgba(50, 150, 255, 0.1); color: #3280dd; }
+        .badge-completed { background: rgba(40, 200, 100, 0.1); color: #2db85c; }
+        .badge-cancelled { background: rgba(255, 80, 80, 0.1); color: #e85050; }
+        .btn-gold {
+            background: linear-gradient(135deg, var(--gold), #a8822e);
+            color: #fff;
+            font-weight: 600;
+            border: none;
+            border-radius: 10px;
+            padding: 8px 20px;
+            transition: all 0.3s;
+        }
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(196, 155, 62, 0.25);
+            color: #fff;
+        }
+        .btn-outline-gold {
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            border-radius: 10px;
+            padding: 8px 20px;
+            transition: all 0.3s;
+        }
+        .btn-outline-gold:hover { background: var(--gold); color: #fff; }
+        .card-dashboard {
+            background: var(--light-card);
+            border: 1px solid rgba(196, 155, 62, 0.1);
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+        }
+        .profit-positive { color: #2db85c; }
+        .profit-negative { color: #e85050; }
+        [class*="bg-shop-"] { background-size: cover; background-position: center; background-attachment: fixed; position: relative; }
+        [class*="bg-shop-"]::before { content:''; position:absolute; top:0; left:0; right:0; bottom:0; background:rgba(255,252,248,0.9); pointer-events:none; }
+        [class*="bg-shop-"] > * { position:relative; z-index:1; }
+        .bg-shop-6 { background-image:url('/static/img/img6.jpeg'); }
+        .bg-shop-7 { background-image:url('/static/img/img7.jpeg'); }
+        .bg-shop-8 { background-image:url('/static/img/img8.jpeg'); }
+        .bg-shop-9 { background-image:url('/static/img/img9.jpeg'); }
+        .bg-shop-10 { background-image:url('/static/img/img10.jpeg'); }
+        .bg-shop-11 { background-image:url('/static/img/img11.jpeg'); }
+        .bg-shop-12 { background-image:url('/static/img/img12.jpeg'); }
+        @media (max-width: 768px) {
+            .sidebar { display: none; }
+            .main-content { margin-left: 0; width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <a href="{{ url_for('admin_dashboard') }}" class="sidebar-brand">
+            <i class="bi bi-stars"></i> Fruits Galaxy
+        </a>
+        <a href="{{ url_for('admin_dashboard') }}" class="nav-link-side active">
+            <i class="bi bi-speedometer2"></i> Dashboard
+        </a>
+        <a href="{{ url_for('admin_orders') }}" class="nav-link-side">
+            <i class="bi bi-receipt"></i> Orders
+        </a>
+        <a href="{{ url_for('admin_stock') }}" class="nav-link-side">
+            <i class="bi bi-box-seam"></i> Stock Management
+        </a>
+        <a href="{{ url_for('admin_logout') }}" class="nav-link-side" style="margin-top: 40px; color: #ff5050;">
+            <i class="bi bi-box-arrow-right"></i> Logout
+        </a>
+    </div>
+
+    <div class="main-content bg-shop-8">
+        <div class="dashboard-header">
+            <div>
+                <h1>
+                    Dashboard
+                    <small>Welcome back, Admin! Here's your business overview.</small>
+                </h1>
+            </div>
+            <a href="{{ url_for('index') }}" class="btn btn-outline-gold" target="_blank">
+                <i class="bi bi-eye"></i> View Site
+            </a>
+        </div>
+
+        <div class="row g-4 mb-5">
+            <div class="col-xl-3 col-md-6">
+                <div class="stat-card">
+                    <div class="stat-icon gold"><i class="bi bi-currency-rupee"></i></div>
+                    <h3>₹{{ "%.0f"|format(total_revenue) }}</h3>
+                    <p>Total Revenue</p>
+                    <div class="stat-change positive"><i class="bi bi-graph-up-arrow"></i> Lifetime earnings</div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-md-6">
+                <div class="stat-card">
+                    <div class="stat-icon blue"><i class="bi bi-box"></i></div>
+                    <h3>₹{{ "%.0f"|format(total_investment) }}</h3>
+                    <p>Total Investment</p>
+                    <div class="stat-change"><i class="bi bi-graph-down-arrow"></i> Current stock value</div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-md-6">
+                <div class="stat-card">
+                    <div class="stat-icon green"><i class="bi bi-pie-chart"></i></div>
+                    <h3 class="profit-positive">₹{{ "%.0f"|format(total_profit) }}</h3>
+                    <p>Total Profit</p>
+                    <div class="stat-change positive"><i class="bi bi-arrow-up"></i> Revenue - Investment</div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-md-6">
+                <div class="stat-card">
+                    <div class="stat-icon red"><i class="bi bi-cart"></i></div>
+                    <h3>{{ pending_orders }}</h3>
+                    <p>Pending Orders</p>
+                    <div class="stat-change">Need your attention</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4 mb-5">
+            <div class="col-md-4">
+                <div class="stat-card text-center">
+                    <div class="stat-icon gold mx-auto"><i class="bi bi-basket"></i></div>
+                    <h3>{{ total_products }}</h3>
+                    <p>Total Products</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="stat-card text-center">
+                    <div class="stat-icon blue mx-auto"><i class="bi bi-receipt"></i></div>
+                    <h3>{{ total_orders }}</h3>
+                    <p>Total Orders</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="stat-card text-center">
+                    <div class="stat-icon green mx-auto"><i class="bi bi-check-circle"></i></div>
+                    <h3>{{ total_orders - pending_orders }}</h3>
+                    <p>Completed Orders</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-dashboard">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h4 class="section-title mb-0"><i class="bi bi-clock-history"></i> Recent Orders</h4>
+                <a href="{{ url_for('admin_orders') }}" class="btn btn-gold btn-sm">View All</a>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-custom">
+                    <thead>
+                        <tr>
+                            <th>Order #</th>
+                            <th>Customer</th>
+                            <th>Items</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for order in recent_orders %}
+                        <tr>
+                            <td>#{{ order.id }}</td>
+                            <td>{{ order.customer_name }}</td>
+                            <td>{{ order.items|fromjson|length }} items</td>
+                            <td>₹{{ "%.0f"|format(order.total) }}</td>
+                            <td><span class="badge-status badge-{{ order.status }}">{{ order.status }}</span></td>
+                            <td>{{ order.created_at.strftime('%d %b, %Y') }}</td>
+                        </tr>
+                        {% else %}
+                        <tr><td colspan="6" class="text-center">No orders yet</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

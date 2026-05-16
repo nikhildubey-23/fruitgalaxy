@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-header bg-shop-11">
+    <div class="container text-center">
+        <h1>{{ product.name }}</h1>
+    </div>
+</section>
+
+<section class="product-detail-section">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-5">
+                <div class="detail-image-box">
+                    <span class="detail-emoji">{{ product.image }}</span>
+                </div>
+            </div>
+            <div class="col-lg-7">
+                <span class="badge-category mb-3 d-inline-block">{{ product.category|title }}</span>
+                <h2 class="detail-title">{{ product.name }}</h2>
+                <p class="detail-price">₹{{ product.price }}{% if product.category == 'fruit' %}/kg{% endif %}</p>
+                <p class="detail-desc">{{ product.description }}</p>
+                <div class="stock-indicator mb-4">
+                    {% if product.stock > 10 %}
+                    <span class="text-success"><i class="bi bi-check-circle-fill"></i> In Stock ({{ product.stock }} available)</span>
+                    {% elif product.stock > 0 %}
+                    <span class="text-warning"><i class="bi bi-exclamation-circle-fill"></i> Only {{ product.stock }} left</span>
+                    {% else %}
+                    <span class="text-danger"><i class="bi bi-x-circle-fill"></i> Out of Stock</span>
+                    {% endif %}
+                </div>
+                <div class="d-flex gap-3 mb-4">
+                    <div class="quantity-selector">
+                        <button class="qty-btn" onclick="changeQty(-1)">-</button>
+                        <input type="number" id="qty-input" value="1" min="1" max="{{ product.stock }}">
+                        <button class="qty-btn" onclick="changeQty(1)">+</button>
+                    </div>
+                </div>
+                <button class="btn btn-gold btn-lg" onclick="addToCart({{ product.id }}, '{{ product.name }}', {{ product.price }}, '{{ product.image }}')" {% if product.stock == 0 %}disabled{% endif %}>
+                    <i class="bi bi-cart-plus"></i> Add to Cart
+                </button>
+                <a href="{{ url_for('products') }}" class="btn btn-outline-gold btn-lg ms-2">Back to Products</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="related-section bg-shop-12">
+    <div class="container">
+        <h3>Related Products</h3>
+        <div class="row g-4 mt-2">
+            {% for item in related %}
+            {% if item.id != product.id %}
+            <div class="col-lg-3 col-md-6">
+                <div class="product-card">
+                    <div class="product-img">
+                        <span class="product-emoji">{{ item.image }}</span>
+                    </div>
+                    <div class="product-info">
+                        <h5>{{ item.name }}</h5>
+                        <div class="product-footer">
+                            <span class="product-price">₹{{ item.price }}</span>
+                            <button class="btn btn-sm btn-gold" onclick="addToCart({{ item.id }}, '{{ item.name }}', {{ item.price }}, '{{ item.image }}')">Add</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<script>
+function changeQty(delta) {
+    const input = document.getElementById('qty-input');
+    let val = parseInt(input.value) + delta;
+    if (val < 1) val = 1;
+    if (val > {{ product.stock }}) val = {{ product.stock }};
+    input.value = val;
+}
+</script>
+{% endblock %}
